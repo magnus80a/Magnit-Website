@@ -2534,71 +2534,53 @@ section[id] {
   color: var(--ink-soft);
 }
 
-.va-tuner {
-  width: min(100%, 30rem);
+.va-shot {
+  width: min(100%, 17rem);
   margin: 0 auto;
 }
 
-.va-tuner svg {
+.va-shot img,
+.va-screens img {
   display: block;
   width: 100%;
   height: auto;
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  box-shadow: 0 24px 60px -24px rgb(139 92 246 / 0.55);
 }
 
-.va-spectrum rect {
-  fill: url(#va-signal);
-  opacity: 0.85;
+.va-screens {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(68vw, 15rem);
+  gap: 1.25rem;
+  margin: 2rem calc(-1 * var(--gutter)) 0;
+  padding: 0.5rem var(--gutter) 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  list-style: none;
 }
 
-.va-peak {
-  stroke: #ffffff;
-  stroke-width: 2.5;
-  stroke-linecap: round;
+@media (min-width: 900px) {
+  .va-screens {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
 }
 
-.va-gauge {
-  fill: none;
-  stroke: var(--line);
-  stroke-width: 6;
-  stroke-linecap: round;
+.va-screens li {
+  scroll-snap-align: start;
 }
 
-.va-gauge-tick {
-  fill: none;
-  stroke: var(--ink-faint);
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-.va-needle {
-  stroke: var(--va-pink);
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-
-.va-note {
-  font-family: var(--font-display);
-  font-size: 64px;
-  font-stretch: 112%;
-  font-weight: 800;
-  fill: var(--ink);
-}
-
-.va-octave {
-  font-size: 28px;
-  fill: var(--ink-soft);
-}
-
-.va-readout {
-  font-family: var(--font-mono);
-  font-size: 13px;
+.va-screens p {
+  margin-top: 0.85rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  fill: var(--ink-faint);
-}
-
-.va-readout-value {
-  fill: var(--va-cyan);
+  text-align: center;
 }
 
 .va-section {
