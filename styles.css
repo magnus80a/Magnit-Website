@@ -2894,3 +2894,501 @@ section[id] {
   padding: 0;
   list-style: none;
 }
+
+/* Nettolön page: the icon's blue for the hero, the app's grouped iOS grounds, and its cost breakdown colours */
+
+.nt-page {
+  --ground: #f2f2f7;
+  --surface: #ffffff;
+  --ink: #111418;
+  --ink-soft: #4f5763;
+  --ink-faint: #5f6772;
+  --line: #dcdde3;
+  --amber: #1f63b8;
+  --amber-ink: #1c5cab;
+  --nt-hero-top: #3987e5;
+  --nt-hero-bottom: #1c5cab;
+  --nt-on-hero: #ffffff;
+  --nt-on-hero-soft: #dce9fa;
+  --nt-net: #2b77d6;
+  --nt-tax: #eb6834;
+  --nt-extra: #1baf7a;
+  --nt-shadow: rgb(28 92 171 / 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .nt-page {
+    --ground: #000000;
+    --surface: #1c1c1e;
+    --ink: #f2f2f7;
+    --ink-soft: #aeb1b8;
+    --ink-faint: #9a9ea6;
+    --line: #2c2c2e;
+    --amber: #5598e7;
+    --amber-ink: #7aafee;
+    --nt-hero-top: #1d4f8f;
+    --nt-hero-bottom: #000000;
+    --nt-net: #3d87e0;
+    --nt-tax: #e0622e;
+    --nt-extra: #1ba877;
+    --nt-shadow: rgb(85 152 231 / 0.35);
+  }
+}
+
+:root[data-theme="dark"] .nt-page {
+  --ground: #000000;
+  --surface: #1c1c1e;
+  --ink: #f2f2f7;
+  --ink-soft: #aeb1b8;
+  --ink-faint: #9a9ea6;
+  --line: #2c2c2e;
+  --amber: #5598e7;
+  --amber-ink: #7aafee;
+  --nt-hero-top: #1d4f8f;
+  --nt-hero-bottom: #000000;
+  --nt-net: #3d87e0;
+  --nt-tax: #e0622e;
+  --nt-extra: #1ba877;
+  --nt-shadow: rgb(85 152 231 / 0.35);
+}
+
+.nt-page {
+  background: var(--ground);
+}
+
+/* Hero */
+
+.nt-hero {
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--nt-hero-top), var(--nt-hero-bottom));
+  color: var(--nt-on-hero);
+}
+
+.nt-hero :focus-visible {
+  outline-color: var(--nt-on-hero);
+}
+
+.nt-brand img {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+}
+
+.nt-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 3vw, 1.75rem);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.nt-nav a {
+  color: var(--nt-on-hero-soft);
+  text-decoration: none;
+}
+
+.nt-nav a:hover {
+  color: var(--nt-on-hero);
+}
+
+.nt-nav .nt-nav-get {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  color: var(--nt-on-hero);
+}
+
+@media (max-width: 560px) {
+  .nt-nav a:not(.nt-nav-get) {
+    display: none;
+  }
+}
+
+.nt-hero-inner {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding-block: clamp(2rem, 6vw, 4rem) clamp(4rem, 9vw, 6.5rem);
+}
+
+@media (min-width: 900px) {
+  .nt-hero-inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+}
+
+.nt-hero .eyebrow {
+  color: var(--nt-on-hero-soft);
+}
+
+.nt-hero h1 {
+  font-size: clamp(2.6rem, 1.5rem + 4.6vw, 5rem);
+  font-stretch: 112%;
+  font-weight: 820;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.nt-hero .lead {
+  margin-top: 1.5rem;
+  color: var(--nt-on-hero);
+}
+
+.nt-store {
+  background: #ffffff;
+  color: #1c5cab;
+}
+
+.nt-store:hover {
+  background: #e8f1fc;
+}
+
+.nt-store-solid {
+  background: var(--amber);
+  color: #ffffff;
+}
+
+.nt-store-solid:hover {
+  background: color-mix(in srgb, var(--amber) 85%, #000000);
+}
+
+.nt-store .store-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.nt-availability {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--nt-on-hero-soft);
+}
+
+/* Two phones, light in front of dark, as in the Visualised Audio hero */
+
+.nt-duo {
+  position: relative;
+  width: min(100%, 27rem);
+  margin-inline: auto;
+  aspect-ratio: 1 / 1.45;
+}
+
+.nt-phone,
+.nt-feature-shot img {
+  display: block;
+  height: auto;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: 2rem;
+  box-shadow: 0 30px 70px -30px var(--nt-shadow), 0 10px 30px -12px rgb(0 0 0 / 0.35);
+}
+
+.nt-phone {
+  position: absolute;
+  width: 62%;
+}
+
+.nt-phone-back {
+  top: 0;
+  left: 0;
+  transform: rotate(-6deg);
+}
+
+.nt-phone-front {
+  right: 0;
+  bottom: 0;
+  transform: rotate(3deg);
+}
+
+/* The example: the app's breakdown bar, large */
+
+.nt-example {
+  max-width: calc(68rem + 2 * var(--gutter));
+  padding-top: clamp(3.5rem, 9vw, 6rem);
+}
+
+.nt-kicker {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.nt-example h2,
+.nt-feature h2,
+.nt-tables h2,
+.nt-privacy h2,
+.nt-get h2 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
+  font-stretch: 108%;
+  font-weight: 780;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.nt-example h2 {
+  max-width: 18em;
+}
+
+.nt-bar {
+  display: flex;
+  gap: 4px;
+  height: clamp(1rem, 2.5vw, 1.5rem);
+  margin-top: 2rem;
+}
+
+.nt-bar span {
+  border-radius: 4px;
+}
+
+.nt-bar span:first-child {
+  border-radius: 999px 4px 4px 999px;
+}
+
+.nt-bar span:last-child {
+  border-radius: 4px 999px 999px 4px;
+}
+
+/* The shares of 67 625 kr: 35 000, 25 323 and 7 302 kr */
+.nt-bar .nt-part-net {
+  flex: 518;
+  background: var(--nt-net);
+}
+
+.nt-bar .nt-part-tax {
+  flex: 374;
+  background: var(--nt-tax);
+}
+
+.nt-bar .nt-part-extra {
+  flex: 108;
+  background: var(--nt-extra);
+}
+
+.nt-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+}
+
+.nt-parts > div {
+  padding: 1.25rem 1.4rem 1.4rem;
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+
+.nt-parts dt {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+}
+
+.nt-parts dt::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+}
+
+.nt-parts .nt-part-net dt::before {
+  background: var(--nt-net);
+}
+
+.nt-parts .nt-part-tax dt::before {
+  background: var(--nt-tax);
+}
+
+.nt-parts .nt-part-extra dt::before {
+  background: var(--nt-extra);
+}
+
+.nt-parts dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.nt-parts .nt-part-value {
+  margin: 0.5rem 0 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.6rem + 1.4vw, 2.6rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.nt-part-value small {
+  margin-left: 0.2em;
+  font-size: 0.5em;
+  font-weight: 600;
+  color: var(--ink-faint);
+}
+
+.nt-note {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink-faint);
+}
+
+/* Features: a screenshot beside each, alternating sides */
+
+.nt-feature {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: calc(68rem + 2 * var(--gutter));
+  padding-top: clamp(4.5rem, 11vw, 8rem);
+}
+
+@media (min-width: 820px) {
+  .nt-feature {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+
+  .nt-feature-flip .nt-feature-text {
+    order: 2;
+  }
+}
+
+.nt-step {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+}
+
+.nt-feature-text p:not(.nt-step) {
+  max-width: 32em;
+  margin-top: 1.1rem;
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+}
+
+.nt-feature-shot {
+  width: min(100%, 19rem);
+  margin: 0 auto;
+}
+
+.nt-feature-shot img {
+  width: 100%;
+}
+
+.nt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nt-chips li {
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+/* Tax tables and privacy */
+
+.nt-tables {
+  max-width: calc(68rem + 2 * var(--gutter));
+  padding-top: clamp(5rem, 12vw, 9rem);
+}
+
+.nt-tables h2,
+.nt-privacy h2 {
+  max-width: 15em;
+}
+
+.nt-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nt-facts li {
+  padding-top: 1rem;
+  border-top: 3px solid var(--amber);
+  color: var(--ink-soft);
+}
+
+.nt-facts strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1.2rem;
+}
+
+.nt-tables > p,
+.nt-privacy p {
+  max-width: 40em;
+  margin-top: 2.25rem;
+  color: var(--ink-soft);
+}
+
+.nt-privacy {
+  margin-top: clamp(5rem, 12vw, 9rem);
+  padding-block: clamp(3.5rem, 9vw, 6rem);
+  background: var(--surface);
+}
+
+.nt-privacy .nt-facts li {
+  border-top-color: var(--nt-extra);
+}
+
+/* Get the app */
+
+.nt-get {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(4.5rem, 11vw, 8rem);
+  text-align: center;
+}
+
+.nt-get img {
+  width: 7rem;
+  height: 7rem;
+  margin-bottom: 1.75rem;
+  border-radius: 1.6rem;
+  box-shadow: 0 20px 50px -15px var(--nt-shadow);
+}
+
+.nt-get p {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.nt-get .actions {
+  justify-content: center;
+}
+
+.nt-get .nt-tip {
+  max-width: 28em;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--ink-faint);
+}
+
+.nt-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
