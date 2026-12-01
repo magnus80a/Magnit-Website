@@ -2434,3 +2434,251 @@ section[id] {
   padding: 0;
   list-style: none;
 }
+
+/* Visualised Audio page: the app's always-dark violet ground and its cyan-to-pink signal gradient */
+
+.va-page {
+  --ground: #080818;
+  --surface: #12122a;
+  --ink: #eceaf7;
+  --ink-soft: #b0aecb;
+  --ink-faint: #9694b3;
+  --line: #26254a;
+  --amber: #22d4ee;
+  --amber-ink: #6fe3f5;
+  --panel: #080818;
+  --panel-line: #26254a;
+  --va-cyan: #22d4ee;
+  --va-violet: #8b5cf6;
+  --va-pink: #ed4799;
+  --va-hero-top: #251a52;
+  color-scheme: dark;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.va-hero {
+  background:
+    radial-gradient(60rem 30rem at 85% 0%, rgb(139 92 246 / 0.28), transparent 70%),
+    linear-gradient(180deg, var(--va-hero-top), var(--ground));
+}
+
+.va-hero :focus-visible {
+  outline-color: var(--va-cyan);
+}
+
+.va-brand img {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+}
+
+.va-header-link {
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration-color: var(--va-cyan);
+}
+
+.va-hero-inner {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(3rem, 8vw, 5.5rem);
+}
+
+@media (min-width: 900px) {
+  .va-hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+}
+
+.va-hero .eyebrow {
+  color: var(--va-cyan);
+}
+
+.va-hero h1 {
+  font-size: clamp(2.5rem, 1.6rem + 4vw, 4.6rem);
+  font-stretch: 112%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.022em;
+  background: linear-gradient(90deg, var(--va-cyan), var(--va-violet) 55%, var(--va-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.va-hero .lead {
+  margin-top: 1.5rem;
+  color: var(--ink);
+}
+
+.va-store {
+  background: linear-gradient(90deg, var(--va-cyan), var(--va-violet));
+  color: #080818;
+}
+
+.va-store:hover {
+  background: linear-gradient(90deg, #6fe3f5, #a98bfa);
+}
+
+.va-store .store-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.va-availability {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+.va-tuner {
+  width: min(100%, 30rem);
+  margin: 0 auto;
+}
+
+.va-tuner svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.va-spectrum rect {
+  fill: url(#va-signal);
+  opacity: 0.85;
+}
+
+.va-peak {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.va-gauge {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.va-gauge-tick {
+  fill: none;
+  stroke: var(--ink-faint);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.va-needle {
+  stroke: var(--va-pink);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.va-note {
+  font-family: var(--font-display);
+  font-size: 64px;
+  font-stretch: 112%;
+  font-weight: 800;
+  fill: var(--ink);
+}
+
+.va-octave {
+  font-size: 28px;
+  fill: var(--ink-soft);
+}
+
+.va-readout {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  fill: var(--ink-faint);
+}
+
+.va-readout-value {
+  fill: var(--va-cyan);
+}
+
+.va-section {
+  max-width: calc(64rem + 2 * var(--gutter));
+  padding-top: clamp(3.5rem, 9vw, 6rem);
+}
+
+.va-section h2 {
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
+  font-stretch: 108%;
+  font-weight: 780;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.va-steps,
+.va-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 2rem 2.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.va-steps {
+  counter-reset: step;
+}
+
+.va-steps li {
+  counter-increment: step;
+  padding-top: 1rem;
+  border-top: 1.5px solid var(--va-violet);
+}
+
+.va-steps li::before {
+  content: "0" counter(step);
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--va-pink);
+}
+
+.va-features li {
+  padding-top: 1rem;
+  border-top: 1.5px solid var(--line);
+}
+
+.va-steps h3,
+.va-features h3 {
+  margin-bottom: 0.4rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.va-steps p,
+.va-features p {
+  color: var(--ink-soft);
+}
+
+.va-privacy {
+  padding-bottom: clamp(4rem, 10vw, 7rem);
+}
+
+.va-privacy p {
+  max-width: 34em;
+  margin-top: 1rem;
+  font-size: 1.15rem;
+  color: var(--ink-soft);
+}
+
+.va-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
