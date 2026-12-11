@@ -3392,3 +3392,394 @@ section[id] {
   padding: 0;
   list-style: none;
 }
+
+/* Lina page: the icon's sky blue for the hero, and the app's Notebook paper, ink, pen and margin red */
+
+.ln-page {
+  --ground: #fcfcfa;
+  --surface: #f2f4f8;
+  --ink: #1b2a4a;
+  --ink-soft: #4a5671;
+  --ink-faint: #5d6880;
+  --line: #dfe6f3;
+  --amber: #2f55d4;
+  --amber-ink: #2a4cc0;
+  --ln-margin: #e7887a;
+  --ln-hero-top: #5d7ff0;
+  --ln-hero-bottom: #2f55d4;
+  --ln-on-hero: #ffffff;
+  --ln-on-hero-soft: #e1e8fc;
+  --ln-shadow: rgb(27 42 74 / 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ln-page {
+    --ground: #10151f;
+    --surface: #161d2b;
+    --ink: #e6ebf5;
+    --ink-soft: #a9b2c5;
+    --ink-faint: #949eb4;
+    --line: #222c3d;
+    --amber: #7d9bff;
+    --amber-ink: #9db3ff;
+    --ln-margin: #8f4a43;
+    --ln-hero-top: #2f4fb8;
+    --ln-hero-bottom: #10151f;
+    --ln-shadow: rgb(0 0 0 / 0.55);
+  }
+}
+
+:root[data-theme="dark"] .ln-page {
+  --ground: #10151f;
+  --surface: #161d2b;
+  --ink: #e6ebf5;
+  --ink-soft: #a9b2c5;
+  --ink-faint: #949eb4;
+  --line: #222c3d;
+  --amber: #7d9bff;
+  --amber-ink: #9db3ff;
+  --ln-margin: #8f4a43;
+  --ln-hero-top: #2f4fb8;
+  --ln-hero-bottom: #10151f;
+  --ln-shadow: rgb(0 0 0 / 0.55);
+}
+
+.ln-page {
+  background: var(--ground);
+}
+
+/* Hero */
+
+.ln-hero {
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--ln-hero-top), var(--ln-hero-bottom));
+  color: var(--ln-on-hero);
+}
+
+.ln-hero :focus-visible {
+  outline-color: var(--ln-on-hero);
+}
+
+.ln-brand img {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+}
+
+.ln-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 3vw, 1.75rem);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ln-nav a {
+  color: var(--ln-on-hero-soft);
+  text-decoration: none;
+}
+
+.ln-nav a:hover {
+  color: var(--ln-on-hero);
+}
+
+.ln-nav .ln-nav-get {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  color: var(--ln-on-hero);
+}
+
+@media (max-width: 560px) {
+  .ln-nav a:not(.ln-nav-get) {
+    display: none;
+  }
+}
+
+.ln-hero-inner {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding-block: clamp(2rem, 6vw, 4rem) clamp(4rem, 9vw, 6.5rem);
+}
+
+@media (min-width: 900px) {
+  .ln-hero-inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+}
+
+.ln-hero .eyebrow {
+  color: var(--ln-on-hero-soft);
+}
+
+.ln-hero h1 {
+  font-size: clamp(2.6rem, 1.5rem + 4.6vw, 5rem);
+  font-stretch: 112%;
+  font-weight: 820;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.ln-hero .lead {
+  margin-top: 1.5rem;
+  color: var(--ln-on-hero);
+}
+
+.ln-store {
+  background: #ffffff;
+  color: #2f55d4;
+}
+
+.ln-store:hover {
+  background: #e9eefd;
+}
+
+.ln-store-solid {
+  background: var(--amber);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .ln-store-solid {
+  color: #10151f;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ln-store-solid {
+    color: #10151f;
+  }
+}
+
+.ln-store-solid:hover {
+  background: color-mix(in srgb, var(--amber) 85%, #000000);
+}
+
+.ln-store .store-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.ln-availability {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: var(--ln-on-hero-soft);
+}
+
+/* Two phones, light in front of dark, as in the Nettolön hero */
+
+.ln-duo {
+  position: relative;
+  width: min(100%, 27rem);
+  margin-inline: auto;
+  aspect-ratio: 1 / 1.45;
+}
+
+.ln-phone,
+.ln-feature-shot img {
+  display: block;
+  height: auto;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: 2rem;
+  box-shadow: 0 30px 70px -30px var(--ln-shadow), 0 10px 30px -12px rgb(0 0 0 / 0.35);
+}
+
+.ln-phone {
+  position: absolute;
+  width: 62%;
+}
+
+.ln-phone-back {
+  top: 0;
+  left: 0;
+  transform: rotate(-6deg);
+}
+
+.ln-phone-front {
+  right: 0;
+  bottom: 0;
+  transform: rotate(3deg);
+}
+
+/* Features: a notebook page, ruled, with the red margin line, and a screenshot beside each feature */
+
+.ln-pages {
+  position: relative;
+  padding-bottom: clamp(1rem, 4vw, 3rem);
+  background-image: repeating-linear-gradient(180deg, transparent 0 calc(2.25rem - 1px), var(--line) calc(2.25rem - 1px) 2.25rem);
+}
+
+.ln-pages::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 clamp(14px, 3vw, 40px);
+  width: 2px;
+  background: var(--ln-margin);
+}
+
+.ln-feature {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: calc(68rem + 2 * var(--gutter));
+  padding-top: clamp(4.5rem, 11vw, 8rem);
+}
+
+@media (min-width: 820px) {
+  .ln-feature {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+
+  .ln-feature-flip .ln-feature-text {
+    order: 2;
+  }
+}
+
+.ln-step {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+}
+
+.ln-feature h2,
+.ln-more h2,
+.ln-privacy h2,
+.ln-get h2 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
+  font-stretch: 108%;
+  font-weight: 780;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.ln-feature-text p:not(.ln-step) {
+  max-width: 32em;
+  margin-top: 1.1rem;
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+}
+
+.ln-feature-shot {
+  width: min(100%, 19rem);
+  margin: 0 auto;
+}
+
+.ln-feature-shot img {
+  width: 100%;
+}
+
+/* Everything else it does, as chips */
+
+.ln-more {
+  max-width: calc(68rem + 2 * var(--gutter));
+  padding-top: clamp(5rem, 12vw, 9rem);
+}
+
+.ln-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  max-width: 56rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ln-chips li {
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+/* Privacy */
+
+.ln-privacy {
+  margin-top: clamp(5rem, 12vw, 9rem);
+  padding-block: clamp(3.5rem, 9vw, 6rem);
+  background: var(--surface);
+}
+
+.ln-privacy h2 {
+  max-width: 15em;
+}
+
+.ln-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ln-facts li {
+  padding-top: 1rem;
+  border-top: 3px solid var(--ln-margin);
+  color: var(--ink-soft);
+}
+
+.ln-facts strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.ln-privacy p {
+  max-width: 40em;
+  margin-top: 2.25rem;
+  color: var(--ink-soft);
+}
+
+/* Get the app */
+
+.ln-get {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(4.5rem, 11vw, 8rem);
+  text-align: center;
+}
+
+.ln-get img {
+  width: 7rem;
+  height: 7rem;
+  margin-bottom: 1.75rem;
+  border-radius: 1.6rem;
+  box-shadow: 0 20px 50px -15px var(--ln-shadow);
+}
+
+.ln-get p {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.ln-get .actions {
+  justify-content: center;
+}
+
+.ln-get .ln-tip {
+  max-width: 28em;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--ink-faint);
+}
+
+.ln-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
