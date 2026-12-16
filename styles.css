@@ -3783,3 +3783,461 @@ section[id] {
   padding: 0;
   list-style: none;
 }
+
+/* Stella page: the icon's night sky for the hero, its cyan-to-violet "=" for the buttons, its gold star, and the app's own light and dark palettes below */
+
+.st-page {
+  --ground: #fbfaff;
+  --surface: #f0eef9;
+  --ink: #17152b;
+  --ink-soft: #5c5973;
+  --ink-faint: #5c5973;
+  --line: #dcd9ed;
+  --amber: #3345cc;
+  --amber-ink: #3345cc;
+  --st-equals: linear-gradient(90deg, #07768d, #3345cc 50%, #892dbe);
+  --st-equals-glow: linear-gradient(90deg, #4fe3ff, #7c8cff 50%, #c25bff);
+  --st-gold: #ffcb1f;
+  --st-shadow: rgb(23 21 43 / 0.35);
+  background: var(--ground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .st-page {
+    --ground: #0e0d19;
+    --surface: #1c1830;
+    --ink: #eeecfa;
+    --ink-soft: #afabc9;
+    --ink-faint: #afabc9;
+    --line: #2d2749;
+    --amber: #7c8cff;
+    --amber-ink: #9ba7ff;
+    --st-shadow: rgb(0 0 0 / 0.6);
+  }
+}
+
+:root[data-theme="dark"] .st-page {
+  --ground: #0e0d19;
+  --surface: #1c1830;
+  --ink: #eeecfa;
+  --ink-soft: #afabc9;
+  --ink-faint: #afabc9;
+  --line: #2d2749;
+  --amber: #7c8cff;
+  --amber-ink: #9ba7ff;
+  --st-shadow: rgb(0 0 0 / 0.6);
+}
+
+/* Hero: the icon's night, with its violet haze and a scatter of stars */
+
+.st-hero {
+  position: relative;
+  overflow: hidden;
+  color-scheme: dark;
+  background:
+    radial-gradient(ellipse 55% 30% at 70% 38%, rgb(91 44 158 / 0.45), transparent 70%),
+    radial-gradient(ellipse 40% 25% at 20% 70%, rgb(79 227 255 / 0.12), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 40%, #1c1830, #0b0a12 55%, #050507);
+  color: #ffffff;
+}
+
+.st-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 14%, #ffffff, transparent),
+    radial-gradient(1px 1px at 22% 32%, #dce6ff, transparent),
+    radial-gradient(1.5px 1.5px at 36% 9%, #fff3dc, transparent),
+    radial-gradient(1px 1px at 47% 58%, #ffffff, transparent),
+    radial-gradient(2px 2px at 58% 22%, #eaf0ff, transparent),
+    radial-gradient(1px 1px at 66% 74%, #fff3dc, transparent),
+    radial-gradient(1.5px 1.5px at 78% 12%, #ffffff, transparent),
+    radial-gradient(1px 1px at 88% 44%, #dce6ff, transparent),
+    radial-gradient(2px 2px at 94% 82%, #ffffff, transparent),
+    radial-gradient(1px 1px at 14% 86%, #eaf0ff, transparent),
+    radial-gradient(1.5px 1.5px at 30% 66%, #ffffff, transparent),
+    radial-gradient(1px 1px at 52% 92%, #dce6ff, transparent),
+    radial-gradient(1px 1px at 72% 50%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 4% 52%, #fff3dc, transparent);
+  opacity: 0.85;
+}
+
+.st-hero > * {
+  position: relative;
+}
+
+.st-hero :focus-visible {
+  outline-color: #ffffff;
+}
+
+.st-brand img {
+  border-radius: 8px;
+}
+
+.st-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.st-nav a {
+  color: #c9c5e6;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.st-nav a:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 560px) {
+  .st-nav a:not(.st-nav-get) {
+    display: none;
+  }
+}
+
+.st-hero-inner {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding-block: clamp(2rem, 6vw, 4rem) clamp(4rem, 9vw, 6.5rem);
+}
+
+@media (min-width: 900px) {
+  .st-hero-inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+}
+
+.st-hero .eyebrow {
+  color: #c9c5e6;
+}
+
+.st-hero h1 {
+  font-size: clamp(2.6rem, 1.5rem + 4.6vw, 5rem);
+  font-stretch: 112%;
+  font-weight: 820;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+/* The icon's "=": two glowing bars under the headline */
+.st-equals {
+  display: block;
+  width: 5.5rem;
+  height: 2.1rem;
+  margin-bottom: 1.75rem;
+  background:
+    linear-gradient(90deg, #4fe3ff, #7c8cff 50%, #c25bff) top / 100% 0.6rem no-repeat,
+    linear-gradient(90deg, #4fe3ff, #7c8cff 50%, #c25bff) bottom / 100% 0.6rem no-repeat;
+  border-radius: 0.3rem;
+  filter: drop-shadow(0 0 0.6rem rgb(124 140 255 / 0.8));
+}
+
+.st-hero .lead {
+  margin-top: 1.5rem;
+  color: #eeecfa;
+}
+
+.st-store {
+  background: var(--st-equals);
+  color: #ffffff;
+  box-shadow: 0 0 1.5rem -0.25rem rgb(124 140 255 / 0.6);
+}
+
+a.st-store:hover {
+  background: linear-gradient(90deg, #055f71, #2837a9 50%, #71239f);
+}
+
+.st-store .store-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+span.st-store {
+  cursor: default;
+}
+
+.st-availability {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: #c9c5e6;
+}
+
+/* Two phones, light in front of dark */
+
+.st-duo {
+  position: relative;
+  width: min(100%, 27rem);
+  margin-inline: auto;
+  aspect-ratio: 1 / 1.45;
+}
+
+.st-phone,
+.st-feature-shot img {
+  display: block;
+  height: auto;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  border-radius: 2rem;
+  box-shadow: 0 30px 70px -30px var(--st-shadow), 0 10px 30px -12px rgb(0 0 0 / 0.35);
+}
+
+.st-phone {
+  position: absolute;
+  width: 62%;
+  box-shadow: 0 30px 80px -30px rgb(124 140 255 / 0.65), 0 10px 30px -10px rgb(0 0 0 / 0.6);
+}
+
+.st-phone-back {
+  top: 0;
+  left: 0;
+  transform: rotate(-6deg);
+}
+
+.st-phone-front {
+  right: 0;
+  bottom: 0;
+  transform: rotate(3deg);
+}
+
+/* Numbers that sum up the content */
+
+.st-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  gap: 1.5rem 2rem;
+  max-width: calc(68rem + 2 * var(--gutter));
+  margin: 0 auto;
+  padding-top: clamp(3.5rem, 8vw, 5.5rem);
+  list-style: none;
+}
+
+.st-numbers li {
+  padding-top: 1rem;
+  border-top: 3px solid transparent;
+  border-image: var(--st-equals) 1;
+  color: var(--ink-soft);
+}
+
+.st-numbers strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 1.8rem + 2vw, 3.4rem);
+  font-stretch: 108%;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* Features: a screenshot beside each, alternating sides */
+
+.st-feature {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: calc(68rem + 2 * var(--gutter));
+  padding-top: clamp(4.5rem, 11vw, 8rem);
+}
+
+@media (min-width: 820px) {
+  .st-feature {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+
+  .st-feature-flip .st-feature-text {
+    order: 2;
+  }
+}
+
+.st-step {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+}
+
+.st-feature h2,
+.st-content h2,
+.st-privacy h2,
+.st-get h2 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
+  font-stretch: 108%;
+  font-weight: 780;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.st-feature-text p:not(.st-step) {
+  max-width: 32em;
+  margin-top: 1.1rem;
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+}
+
+.st-feature-shot {
+  width: min(100%, 19rem);
+  margin: 0 auto;
+}
+
+.st-feature-shot img {
+  width: 100%;
+  border-color: var(--line);
+}
+
+/* Stars in the app's bronze, silver and gold */
+
+.st-stars {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.st-stars li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.st-stars svg {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
+/* What there is to practise */
+
+.st-content {
+  max-width: calc(68rem + 2 * var(--gutter));
+  padding-top: clamp(5rem, 12vw, 9rem);
+}
+
+.st-domains {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st-domains > li {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--surface);
+}
+
+.st-domains h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.st-domains ul {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+}
+
+.st-domains ul li + li {
+  margin-top: 0.3rem;
+}
+
+.st-content > p {
+  max-width: 40em;
+  margin-top: 1.75rem;
+  color: var(--ink-soft);
+}
+
+/* Privacy */
+
+.st-privacy {
+  margin-top: clamp(5rem, 12vw, 9rem);
+  padding-block: clamp(3.5rem, 9vw, 6rem);
+  background: var(--surface);
+}
+
+.st-privacy h2 {
+  max-width: 15em;
+}
+
+.st-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st-facts li {
+  padding-top: 1rem;
+  border-top: 3px solid transparent;
+  border-image: var(--st-equals) 1;
+  color: var(--ink-soft);
+}
+
+.st-facts strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.st-privacy p {
+  max-width: 40em;
+  margin-top: 2.25rem;
+  color: var(--ink-soft);
+}
+
+/* Get the app */
+
+.st-get {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(4.5rem, 11vw, 8rem);
+  text-align: center;
+}
+
+.st-get img {
+  width: 7rem;
+  height: 7rem;
+  margin-bottom: 1.75rem;
+  border-radius: 1.6rem;
+  box-shadow: 0 20px 50px -15px rgb(124 140 255 / 0.55);
+}
+
+.st-get p {
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.st-get .actions {
+  justify-content: center;
+}
+
+.st-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
