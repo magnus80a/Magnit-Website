@@ -4241,3 +4241,359 @@ span.st-store {
   padding: 0;
   list-style: none;
 }
+
+/* SizeUp page: the icon's orange for the hero, its yellow tape measure, and the app's own light and dark palettes below */
+
+.su-page {
+  --ground: #f5f4f1;
+  --surface: #ffffff;
+  --ink: #1e1f24;
+  --ink-soft: #5d6069;
+  --ink-faint: #5d6069;
+  --line: #dddbd5;
+  --amber: #c2440e;
+  --amber-ink: #c2440e;
+  --su-tape: #ffd60a;
+  --su-shadow: rgb(30 31 36 / 0.35);
+  background: var(--ground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .su-page {
+    --ground: #121316;
+    --surface: #1d1f23;
+    --ink: #ecedef;
+    --ink-soft: #a4a8b1;
+    --ink-faint: #a4a8b1;
+    --line: #33363c;
+    --amber: #f0642f;
+    --amber-ink: #f0642f;
+    --su-shadow: rgb(0 0 0 / 0.6);
+  }
+}
+
+:root[data-theme="dark"] .su-page {
+  --ground: #121316;
+  --surface: #1d1f23;
+  --ink: #ecedef;
+  --ink-soft: #a4a8b1;
+  --ink-faint: #a4a8b1;
+  --line: #33363c;
+  --amber: #f0642f;
+  --amber-ink: #f0642f;
+  --su-shadow: rgb(0 0 0 / 0.6);
+}
+
+/* Hero: dark text on the orange, since white only reads there at headline size */
+
+.su-hero {
+  overflow: hidden;
+  color-scheme: light;
+  background: #f0642f;
+  color: #1e1f24;
+}
+
+.su-hero :focus-visible {
+  outline-color: #1e1f24;
+}
+
+.su-hero .brand,
+.su-hero .eyebrow,
+.su-hero .lead,
+.su-availability {
+  color: #1e1f24;
+}
+
+.su-brand img {
+  border-radius: 8px;
+}
+
+.su-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.su-nav a {
+  color: #1e1f24;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.su-nav a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .su-nav a:not(.su-nav-get) {
+    display: none;
+  }
+}
+
+.su-hero-inner {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding-block: clamp(2rem, 6vw, 4rem) clamp(3.5rem, 8vw, 5.5rem);
+}
+
+@media (min-width: 900px) {
+  .su-hero-inner {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+}
+
+.su-hero h1 span {
+  display: block;
+}
+
+.su-hero h1 {
+  font-size: clamp(2.8rem, 1.5rem + 5vw, 5.4rem);
+  font-stretch: 112%;
+  font-weight: 820;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.su-hero .lead {
+  margin-top: 1.5rem;
+}
+
+.su-store {
+  background: #1e1f24;
+  color: #ffffff;
+}
+
+.su-store .store-icon {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+span.su-store {
+  cursor: default;
+}
+
+.su-availability {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+/* The tape measure along the hero's lower edge, cut off where the window ends */
+
+.su-tape {
+  display: block;
+  max-width: none;
+}
+
+.su-tape text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-stretch: 112%;
+  font-weight: 800;
+  text-anchor: end;
+  fill: #1e1f24;
+}
+
+.su-tape .su-ten {
+  fill: #b3261e;
+}
+
+/* Two phones, light in front of dark */
+
+.su-duo {
+  position: relative;
+  width: min(100%, 27rem);
+  margin-inline: auto;
+  aspect-ratio: 1 / 1.45;
+}
+
+/* The screenshots keep the phone's own round corners, so the radius follows their width */
+.su-phone,
+.su-feature-shot img {
+  display: block;
+  height: auto;
+  border-radius: 13% / 6%;
+  box-shadow: 0 0 0 0.45rem #1e1f24, 0 30px 70px -20px var(--su-shadow);
+}
+
+.su-phone {
+  position: absolute;
+  width: 60%;
+  box-shadow: 0 0 0 0.45rem #1e1f24, 0 30px 70px -20px rgb(60 15 0 / 0.65);
+}
+
+.su-phone-back {
+  top: 0;
+  left: 1%;
+  transform: rotate(-6deg);
+}
+
+.su-phone-front {
+  right: 1%;
+  bottom: 0;
+  transform: rotate(3deg);
+}
+
+.su-intro {
+  max-width: calc(68rem + 2 * var(--gutter));
+  padding-top: clamp(3.5rem, 8vw, 5.5rem);
+  font-size: clamp(1.2rem, 1.05rem + 0.7vw, 1.5rem);
+  line-height: 1.5;
+}
+
+.su-intro p {
+  max-width: 34em;
+}
+
+/* Features: a screenshot beside each, alternating sides */
+
+.su-feature {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  max-width: calc(68rem + 2 * var(--gutter));
+  padding-top: clamp(4.5rem, 11vw, 8rem);
+}
+
+@media (min-width: 820px) {
+  .su-feature {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+
+  .su-feature-flip {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
+  .su-feature-flip .su-feature-text {
+    order: 2;
+  }
+}
+
+.su-step {
+  margin-bottom: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+}
+
+.su-feature h2,
+.su-privacy h2,
+.su-get h2 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
+  font-stretch: 108%;
+  font-weight: 780;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+
+.su-feature-text p:not(.su-step) {
+  max-width: 32em;
+  margin-top: 1.1rem;
+  font-size: 1.08rem;
+  color: var(--ink-soft);
+}
+
+.su-feature-shot {
+  width: min(100%, 18rem);
+  margin: 0 auto;
+}
+
+.su-feature-shot img {
+  width: 100%;
+}
+
+.su-feature-pages {
+  width: min(100%, 24rem);
+}
+
+.su-feature-pages img {
+  border-radius: 1.25rem;
+  box-shadow: none;
+}
+
+/* Privacy */
+
+.su-privacy {
+  margin-top: clamp(5rem, 12vw, 9rem);
+  padding-block: clamp(3.5rem, 9vw, 6rem);
+  background: var(--surface);
+}
+
+.su-privacy h2 {
+  max-width: 15em;
+}
+
+.su-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.5rem 2.5rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.su-facts li {
+  padding-top: 1rem;
+  border-top: 4px solid var(--su-tape);
+  color: var(--ink-soft);
+}
+
+.su-facts strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 1.2rem;
+  color: var(--ink);
+}
+
+.su-privacy p {
+  max-width: 40em;
+  margin-top: 2.25rem;
+  color: var(--ink-soft);
+}
+
+/* Get the app */
+
+.su-get {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-block: clamp(4.5rem, 11vw, 8rem);
+  text-align: center;
+}
+
+.su-get img {
+  width: 7rem;
+  height: 7rem;
+  margin-bottom: 1.75rem;
+  border-radius: 1.6rem;
+  box-shadow: 0 20px 50px -20px var(--su-shadow);
+}
+
+.su-get p {
+  max-width: 34em;
+  margin-top: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.su-get .actions {
+  justify-content: center;
+}
+
+.su-get .su-store {
+  background: #c2440e;
+}
+
+.su-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
