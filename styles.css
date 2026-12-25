@@ -4371,8 +4371,8 @@ span.st-store {
   height: 1.15em;
 }
 
-span.su-store {
-  cursor: default;
+.su-store:hover {
+  background: #3a3c44;
 }
 
 .su-availability {
@@ -4587,6 +4587,10 @@ span.su-store {
 
 .su-get .su-store {
   background: #c2440e;
+}
+
+.su-get .su-store:hover {
+  background: #a2370a;
 }
 
 .su-footer-links {
